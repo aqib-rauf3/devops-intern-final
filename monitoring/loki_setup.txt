@@ -1,0 +1,32 @@
+Grafana Loki Setup Notes
+========================
+
+1. How I started Loki (local Docker run):
+
+   docker run -d --name=loki -p 3100:3100 grafana/loki:2.9.0 -config.file=/etc/loki/local-config.yaml
+
+2. How I started Grafana to visualize logs (optional, connects to Loki as a data source):
+
+   docker run -d --name=grafana -p 3000:3000 grafana/grafana:latest
+
+   Then in Grafana UI (http://localhost:3000):
+   - Go to Connections > Data Sources > Add data source
+   - Select "Loki"
+   - Set URL to http://loki:3100 (or http://localhost:3100 if not on the same Docker network)
+   - Save & Test
+
+3. Log forwarding from the hello-devops container to Loki:
+
+   Using Docker's Loki logging driver (install docker-driver plugin first):
+
+   docker plugin install grafana/loki-docker-driver:latest --alias loki --grant-all-permissions
+
+   Then run the app container with the Loki log driver:
+
+   docker run --log-driver=loki --log-opt loki-url="http://localhost:3100/loki/api/v1/push" hello-devops:latest
+
+4. Command used to view logs (via Loki's API directly, for a quick check):
+
+   curl -G -s "http://localhost:3100/loki/api/v1/query" --data-urlencode 'query={job="docker"}' | jq
+
+   Or view them visually in Grafana under Explore > select the Loki data source.
