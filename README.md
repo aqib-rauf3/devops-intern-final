@@ -7,7 +7,7 @@
 
 This repository is a small, realistic DevOps pipeline built as part of the Springer Capital DevOps internship final assessment. It demonstrates Git/GitHub usage, Linux scripting, Docker containerization, CI/CD with GitHub Actions, job deployment with Nomad, and log monitoring with Grafana Loki. Each step produces real output that feeds into the next.
 
-![CI](https://github.com/<your-username>/devops-intern-final/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/<aqib-rauf3>/devops-intern-final/actions/workflows/ci.yml/badge.svg)
 
 ---
 
